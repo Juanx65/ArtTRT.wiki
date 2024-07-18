@@ -1,6 +1,6 @@
 * [Home](https://github.com/Juanx65/ArtTRT/wiki/home)
 * [Installation](https://github.com/Juanx65/ArtTRT/wiki/installation)
-* [How Does TensorRT Work](https://github.com/Juanx65/ArtTRT/wiki/how-tensorrt-works)
+* [How Does TensorRT Work](https://github.com/Juanx65/ArtTRT/wiki/How-Does-TensorRT-Work)
 * [How To Use](https://github.com/Juanx65/ArtTRT/wiki/how-to-use)
 * [Configuration](https://github.com/Juanx65/ArtTRT/wiki/configuration)
 * [Experiments](https://github.com/Juanx65/ArtTRT/wiki/experiments)
