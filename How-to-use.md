@@ -1,0 +1,1 @@
+Explicar como usar el código disponible en el repo para hacer las optimizaciones
