@@ -27,7 +27,7 @@ $ pip install --no-cache-dir -r requirements.txt
 
 ## Jetpack 6.0
 
-Set up the [Jetpack 6.0 for the Jetosn Orin Device](https://developer.nvidia.com/sdk-manager).
+Download and install the [SDK Manager](https://developer.nvidia.com/sdk-manager) on an Ubuntu 22.04 system. Then, follow the instructions provided in the SDK Manager user interface to set up your Jetson Orin device. If you need more information on the installation process, refer to [this guide](https://docs.nvidia.com/jetson/archives/jetpack-archived/jetpack-60/install-setup/index.html). For more information about JetPack, refer [here](https://developer.nvidia.com/embedded/jetpack).
 
 ## Install pip and virtualenv
 
