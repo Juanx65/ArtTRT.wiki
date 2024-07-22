@@ -121,11 +121,9 @@ Based on the explanation in this [paper](https://ieeexplore.ieee.org/document/10
 
 The result of this experiment, showing the 'equal elements' instead of the 'non-equal elements', can be obtained using this command for a relative tolerance of 1e-3, a batch size of one, and comparing the base model with the TensorRT engine fp32."
 
-Feel free to add the specific command if you need to include it in the text.
-
 ```sh
 $ experiments/main/main.py -trt --compare --batch_size 1 --network mobilenet -rtol=1e-3 --engine weights/best_fp32.engine
-``
+```
 
 Note:
 
