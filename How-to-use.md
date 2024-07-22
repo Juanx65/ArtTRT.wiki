@@ -24,7 +24,7 @@ Note:
     - C denotes the number of channels of the input image.
     - H denotes the input image height.
     - W denotes the input image width.
-*Here, `--network` indicates that we are downloading the weights from `torch.hub.load`. We can use MobileNetV2 (as mobilenet) and any ResNet (as resnet50, resnet152, etc.). We only specify the `--weights weights/best.pth` value to indicate where to save the `.onnx` model later.
+* Here, `--network` indicates that we are downloading the weights from `torch.hub.load`. We can use MobileNetV2 (as mobilenet) and any ResNet (as resnet50, resnet152, etc.). We only specify the `--weights weights/best.pth` value to indicate where to save the `.onnx` model later.
 
 To transform your own weights, you can use:
 
