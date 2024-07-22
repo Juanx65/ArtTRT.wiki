@@ -34,7 +34,7 @@ Note:
 To transform your own weights, you can use:
 
 ```sh
-./onnx_transform.py --weights <path to your own weights> --input_shape B C H W
+$ ./onnx_transform.py --weights <path to your own weights> --input_shape B C H W
 ```
 
 ## Model Optimization
@@ -48,7 +48,7 @@ $ chmod +x build_trt.py
 Then, inside the `env` environment created during the repository set up, you can execute the script to optimize your `.onnx` model into an optimized plan `.engine` as follows: 
 
 ```sh
-./build_trt.py --weights weights/best.onnx  --fp32 --input_shape B C H W --engine_name best_fp32.engine
+$ ./build_trt.py --weights weights/best.onnx  --fp32 --input_shape B C H W --engine_name best_fp32.engine
 ```
 
 Note:
@@ -97,6 +97,53 @@ For example, to validate the TensorRT engine of the MobileNetV2 with a batch siz
 $ experiments/main/main.py -v --batch_size 1 --dataset datasets/dataset_val/val --network mobilenet -trt --engine weights/best_fp32.engine --model_version TRT_fp32
 ```
 
+This evaluation will output information as follows
+
+|  Model          | inf/s +-95% | Latency (ms) +-95%|size (MB)  | accuracy (Prec@1) (%)|accuracy (Prec@5) (%)| #layers | #parameters|
+|-----------------|-------------|-----------------------|-----------|----------------------|---------------------|---------|------------|
+| TRT_inr8        |  1.395,0  +304,8 -453,9 |   0.7 / 4.5     +0.2 -0.2 |  6.0       | 71.45                | 90.34               | 57      | 3469760    |
+
+Where:
+
+- **Model:** The name of the model being evaluated.
+- **Throughput (inf/s ±95%):** The number of inferences per second with a 95% confidence interval.
+- **Latency (ms ±95%):** The average and maximum latency in milliseconds with a 95% confidence interval.
+- **Size (MB):** The size of the model in megabytes.
+- **Accuracy (Prec@1) (%):** The top-1 accuracy of the model, which indicates the percentage of times the top prediction matches the ground truth.
+- **Accuracy (Prec@5) (%):** The top-5 accuracy of the model, which indicates the percentage of times the correct label is within the top five predictions.
+- **Number of layers (#layers):** The total number of layers in the model.
+- **Number of parameters (#parameters):** The total number of parameters in the model.
 
 
+### Compare a TensorRT engine with its base model
 
+Based on the explanation in this [paper](https://ieeexplore.ieee.org/document/10074837), it is stated that 'During the inference, we feed models with four-dimension Pytorch tensors which can be thought of as four-dimension arrays filled with random numbers from a uniform distribution on the interval [0, 1). (...) In the ideal condition, we want the absolute differences between outputs from each PyTorch model and its TensorRT engine to be as minimal as possible. We copy the output Tensors from GPU to CPU and then convert them into NumPy arrays. We apply a NumPy function, `numpy.isclose()`, to compare the output NumPy arrays. The input parameters for this function include two arrays to compare, relative tolerance, and absolute tolerance. The relative difference (rtol * abs(array2)) and the absolute difference (atol) are added together to compare against the absolute difference between array1 and array2. In our experiment, we set the relative tolerance (rtol) to 0.0001 and use the default absolute tolerance (atol): 1e-8. The function `numpy.isclose()` returns a boolean array where two arrays are element-wise equal within a tolerance. We report the percentage of non-equal elements by dividing the number of non-equal elements by the size of the array.'
+
+The result of this experiment, showing the 'equal elements' instead of the 'non-equal elements', can be obtained using this command for a relative tolerance of 1e-3, a batch size of one, and comparing the base model with the TensorRT engine fp32."
+
+Feel free to add the specific command if you need to include it in the text.
+
+```sh
+$ experiments/main/main.py -trt --compare --batch_size 1 --network mobilenet -rtol=1e-3 --engine weights/best_fp32.engine
+``
+
+Note:
+
+* In these experiments, we use `torch.isclose` instead of `numpy.isclose`, but they perform the same function.
+* Our results show that the percentage of equal elements is much lower than that reported in the literature.
+
+### Compare the TensorRT fp32, fp16, and int8 optimizations with the base model
+
+Following the same process as in the previous point, to show the percentage of equality between the various optimizations and the base model, you can use the command below. This assumes that the models are saved in `weights/best_fp32.engine`, `weights/best_fp16.engine`, and `weights/best_int8.engine`.
+
+```sh
+$ experiments/main/main.py -trt --compare --compare_3 --batch_size 1 --network mobilenet -rtol=1e-3
+```
+
+### Compare a TensorRT engine with the base model using a validation dataset
+
+Instead of using random data as input as described in the paper, you can get the percentage of disagreements of the top classes with this the following command:
+
+```sh
+$ experiments/main/main.py -trt --compare --val_dataset --batch_size 1 --network mobilenet -rtol=1e-3 --engine weights/best_fp16.engine
+``` 
