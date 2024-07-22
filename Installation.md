@@ -24,12 +24,18 @@ $ pip install --no-cache-dir -r requirements.txt
 
 # Jetson Orin
 
+First, you will need to set up your Jetson Orin device. To do so, you will need a computer with Ubuntu 22.04 and follow the instructions below.
 
 ## Jetpack 6.0
 
 Download and install the [SDK Manager](https://developer.nvidia.com/sdk-manager) on an Ubuntu 22.04 system. Then, follow the instructions provided in the SDK Manager user interface to set up your Jetson Orin device. If you need more information on the installation process, refer to [this guide](https://docs.nvidia.com/jetson/archives/jetpack-archived/jetpack-60/install-setup/index.html). For more information about JetPack, refer [here](https://developer.nvidia.com/embedded/jetpack).
 
+
+Once you have the Jetson Orin device ready, you can follow the instructions below on the device to use the repository.
+
 ## Install pip and virtualenv
+
+To install pip and virtualenv on the Jetson Orin device, use these commands in its terminal.
 
 ```
 $ sudo apt-get install python3-pip
@@ -51,7 +57,7 @@ export PATH=/home/your_user_name/.local/bin:$PATH
 
 Remember to run `source ~/.bashrc` to apply the changes.
 
-Create and activate a virtual environment in the repository folder, use the following commands:
+Create and activate a virtual environment in the ArtTRT repository folder, use the following commands:
 
 ```
 $ git clone git@github.com:Juanx65/ArtTRT.git
