@@ -1,9 +1,9 @@
 # Contents
 
 1. [Linux](#linux)
-2. [Jetson Orin](#jetson-orin)
-3. [Jetson Xavier](#jetson-xavier)
-4. [Jetson TX2](#jetson-tx2)
+2. [Jetson Orin set up](#jetson-orin)
+3. [Jetson Xavier set up](#jetson-xavier)
+5. [Jetson Repository set up](#jetson-repository-set-up)
 
 # Linux 
 
@@ -30,12 +30,21 @@ First, you will need to set up your Jetson Orin device. To do so, you will need 
 
 Download and install the [SDK Manager](https://developer.nvidia.com/sdk-manager) on an Ubuntu 22.04 system. Then, follow the instructions provided in the SDK Manager user interface to set up your Jetson Orin device. If you need more information on the installation process, refer to [this guide](https://docs.nvidia.com/jetson/archives/jetpack-archived/jetpack-60/install-setup/index.html). For more information about JetPack, refer [here](https://developer.nvidia.com/embedded/jetpack).
 
+# Jetson Xavier
 
-Once you have the Jetson Orin device ready, you can follow the instructions below on the device to use the repository.
+First, you will need to set up your Jetson Xavier. To do so, you will need a computer with Ubuntu 20.04 and follow the instructions below.
+
+## Jetpack 5.0.2
+
+Download and install the [SDK Manager](https://developer.nvidia.com/sdk-manager) on an Ubuntu 20.04 system. Then, follow the instructions provided in the SDK Manager user interface to set up your Jetson Xavier device. If you need more information on the JetPack 5.0.2, refer to [this guide](https://developer.nvidia.com/embedded/jetpack-sdk-502#collapseJetsonorin). For more information about JetPack, refer [here](https://developer.nvidia.com/embedded/jetpack).
+
+# Jetson Repository set up
+
+Once you have the Jetson device ready, you can follow the instructions below on the device to use the repository.
 
 ## Install pip and virtualenv
 
-To install pip and virtualenv on the Jetson Orin device, use these commands in its terminal.
+To install pip and virtualenv on the Jetson device, use these commands in its terminal.
 
 ```
 $ sudo apt-get install python3-pip
@@ -123,6 +132,3 @@ $ pip install onnx_opcounter
 $ pip install torchinfo
 ```
 
-# Jetson Xavier
-
-# Jetson TX2
