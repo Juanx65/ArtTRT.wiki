@@ -66,7 +66,7 @@ Note:
 
 ## main
 
-El codigo mostradio en la capeta `experiments/main` del repositorio ArtTRT, realiza la evaluacion de la clasificación de imagenes unsado el dataset ImageNet-1k usando modelos como mobilenetv2 y diferentes tipos de ResNet.
+The code shown in the `experiments/main folder of the ArtTRT repository evaluates image classification using the ImageNet-1k dataset with models such as MobileNetV2 and various types of ResNet.
 
 First, you need to give the `experiments/main/main.py` file execution permissions like this:
 
@@ -83,18 +83,18 @@ To validate the models with a validation set of the ImageNet-1k dataset:
 
 * Base model
 
-For example, to validate the base model of the ResNet18 with a batch size of one
+For example, to validate the base model of the MobileNetV2 with a batch size of one
 
 ```sh
-$ ./main -v --batch_size 1 --dataset datasets/dataset_val/val --network resnet18
+$ experiments/main/main.py -v --batch_size 1 --dataset datasets/dataset_val/val --network mobilenet
 ```
 
 * TensorRT engine
 
-For example, to validate the TensorRT engine of the ResNet18 with a batch size of one
+For example, to validate the TensorRT engine of the MobileNetV2 with a batch size of one
 
 ```sh
-$ ./main -v --batch_size 1 --dataset datasets/dataset_val/val --network resnet18 --weights weights/best.engine --engine weights/best.engine
+$ experiments/main/main.py -v --batch_size 1 --dataset datasets/dataset_val/val --network mobilenet --engine weights/best_fp32.engine --model_version TRT_fp32
 ```
 
 
