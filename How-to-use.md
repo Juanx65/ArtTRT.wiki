@@ -19,7 +19,7 @@ $ chmod +x onnx_transform.py
 Then, inside the `env` environment created during the repository set up, you can execute the script to transform the pretrained weights from .pt or .pth to ONNX format as follows:
 
 ```sh
-./onnx_transform.py --weights weights/best.pth --pretrained --network mobilenet --input_shape B C H W
+$ ./onnx_transform.py --weights weights/best.pth --pretrained --network mobilenet --input_shape B C H W
 ```
 
 Note:
